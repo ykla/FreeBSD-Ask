@@ -44,7 +44,7 @@ jobs:
       # 避免空值对其他语言（如 Python）造成 include 列表为空的副作用
       - name: Initialize CodeQL
         if: matrix.language != 'javascript-typescript'
-        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
         with:
           languages: ${{ matrix.language }}
           build-mode: none
@@ -57,7 +57,7 @@ jobs:
 
       - name: Initialize CodeQL (JavaScript/TypeScript)
         if: matrix.language == 'javascript-typescript'
-        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
         env:
           # JS 提取器默认跳过隐藏目录（仅 .github 例外），将 .vitepress 设为提取根以纳入 JS/TS 源码；
           # 提取根本身不受隐藏目录规则限制
